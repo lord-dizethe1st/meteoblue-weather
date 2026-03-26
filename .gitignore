@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Output files
+weather_forecast.csv
+
+# VS Code
+.vscode/
