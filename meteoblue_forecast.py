@@ -44,7 +44,7 @@ def fetchForecast_url(url):
         response = requests.get(url, timeout= 30)
         response.raise_for_status()
         print("Data fetched succesfully!\n")
-        return response.json
+        return response.json()
     
     except requests.exceptions.HTTPError as e:
         print(f"[ERROR] HTTP error: {e}")
@@ -112,7 +112,7 @@ def main():
     Main function that runs all sections in order.
     """
     url  = build_url()
-    data = fetch_forecast(url)
+    data = fetchForecast_url(url)
     df   = parse_forecast(data)
     display_forecast(df)
     save_csv(df)
