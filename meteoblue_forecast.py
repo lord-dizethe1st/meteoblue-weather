@@ -99,6 +99,24 @@ def display_forecast(df):
         showindex=False,
         floatfmt=".2f"
     ))
+
+def save_csv(df):
+    """
+    Saves the forecast DataFrame to a CSV file.
+    """
+    df.to_csv(OUTPUT_CSV, index=False)
+    print(f"\n Forecast saved to '{OUTPUT_CSV}'")
+
+def main():
+    """
+    Main function that runs all sections in order.
+    """
+    url  = build_url()
+    data = fetch_forecast(url)
+    df   = parse_forecast(data)
+    display_forecast(df)
+    save_csv(df)
+
     
-
-
+if __name__ == "__main__":
+    main()
