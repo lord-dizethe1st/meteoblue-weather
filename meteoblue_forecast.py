@@ -83,5 +83,22 @@ def parse_forecast(data):
     
     return df
 
+def display_forecast(df):
+    """
+    Prints the weather forecast as a formatted table in the terminal.
+    """
+    print("=" * 80)
+    print(f"  7-Day Weather Forecast for {LOCATION_NAME}")
+    print(f"  Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}")
+    print("=" * 80)
+
+    print(tabulate(
+        df,
+        headers="keys",
+        tablefmt="rounded_outline",
+        showindex=False,
+        floatfmt=".2f"
+    ))
+    
 
 
