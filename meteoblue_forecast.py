@@ -58,7 +58,30 @@ def fetchForecast_url(url):
     except requests.exceptions.Timeout:
         print("[ERROR] Request timed out. Please try again")
         exit(1)
+
+def parse_forecast(data):
+    """
+    Extracts weather parameters from the API JSON response
+    and returns a pandas DataFrame.
+    """
+    d1h = data.get("data_1h", {})
+
+    if not d1h:
+        print("[ERROR] No hourly data found in API response.")
+        exit(1)
     
+    df = pd.DataFrame({
+        "DateTime":               d1h.get("time", []),
+        "Solar_Irradiance (W/m²)": d1h.get("ghi_backwards", []),
+        "Temperature (°C)":        d1h.get("temperature", []),
+        "Humidity (%)":            d1h.get("relativehumidity", []),
+        "Pressure (hPa)":          d1h.get("sealevelpressure", []),
+        "Rainfall (mm)":           d1h.get("precipitation", []),
+        "Wind_Speed (m/s)":        d1h.get("windspeed", []),
+        "Wind_Direction (°)":      d1h.get("winddirection", []),
+    })
+    
+    return df
 
 
 
