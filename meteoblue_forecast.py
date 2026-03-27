@@ -30,10 +30,35 @@ def build_url():
         f"&apikey={API_KEY}"
         f"&tz={TIMEZONE}"
         f"&forecast_days={FORECAST_DAYS}"
-        f"&name={CITY_NAME}"
+        f"&name={LOCATION_NAME}"
         f"&format=json"
     )
     return base + params
+
+def fetchForecast_url(url):
+    #Sends a request to the meteoblue API and returens the JSON response
+    print(f"\n Requesting meteoblue API for {LOCATION_NAME}...")
+    print(f"URL : {url}\n")
+
+    try:
+        response = requests.get(url, timeout= 30)
+        response.raise_for_status()
+        print("Data fetched succesfully!\n")
+        return response.json
+    
+    except requests.exceptions.HTTPError as e:
+        print(f"[ERROR] HTTP error: {e}")
+        print("             Check your API key or package name")
+        exit(1)
+    
+    except requests.exceptions.ConnectionError:
+        print("[ERROR] No Internet connection error. Please check your network.")
+        exit(1)
+
+    except requests.exceptions.Timeout:
+        print("[ERROR] Request timed out. Please try again")
+        exit(1)
+    
 
 
 
