@@ -8,3 +8,6 @@ weather_forecast.csv
 
 # VS Code
 .vscode/
+
+# Environment variables
+.env

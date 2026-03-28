@@ -2,10 +2,13 @@ import requests
 import pandas as pd
 from datetime import datetime
 from tabulate import tabulate
+from dotenv import load_dotenv
+import os
 
 
 #Meteblue API Key
-API_KEY       = "H9zMZKTyjo325VSf"
+load_dotenv()
+API_KEY = os.getenv("METEOBLUE_API_KEY")
 
 #Location Details (Coordinates, Town and the TimeZone use in that town)
 LATITUDE = -33.9321  
